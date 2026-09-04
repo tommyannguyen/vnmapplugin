@@ -54,7 +54,9 @@
     "build:examples.json": "cd example; jest __tests__/dumpExamplesJson.ts",
     "lint:plugin": "yarn eslint plugin/src/*",
     "build": "yarn bob build",
-    "build:copy-plugin": "npx tsx plugin/copy-plugin.ts"
+    "build:copy-plugin": "npx tsx plugin/copy-plugin.ts",
+    "docs": "typedoc",
+    "docs:serve": "typedoc && python3 -m http.server -d docs/api 8000"
   },
   "keywords": [
     "ios",
@@ -122,6 +124,7 @@
     "release-it": "^19.0.4",
     "ts-node": "^10.9.2",
     "turbo": "^2.5.6",
+    "typedoc": "^0.28.20",
     "typescript": "5.9.2"
   },
   "dependencies": {

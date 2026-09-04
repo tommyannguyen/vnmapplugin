@@ -1,0 +1,16 @@
+{
+  "entryPoints": ["src/index.ts"],
+  "out": "docs/api",
+  "name": "@vnmapplugin/maps SDK",
+  "version": "1.1.0",
+  "readme": "README.md",
+  "theme": "default",
+  "searchInComments": true,
+  "categorizeByGroup": true,
+  "excludeInternal": false,
+  "excludePrivate": true,
+  "excludeProtected": false,
+  "hideGenerator": false,
+  "cleanOutputDir": true,
+  "sort": ["source-order"]
+}
