@@ -11,6 +11,11 @@ on:
         required: false
         default: "false"
         type: boolean
+      beta:
+        description: "Publish to beta channel (--tag beta)"
+        required: false
+        default: "false"
+        type: boolean
 
 jobs:
   publish:
@@ -43,7 +48,12 @@ jobs:
 
       - name: Publish to npm
         if: ${{ github.event_name == 'push' || github.event.inputs.dry_run != 'true' }}
-        run: npm publish --provenance --access public
+        run: |
+          if [[ "${{ github.ref }}" == *"-beta"* ]] || [[ "${{ github.event.inputs.beta }}" == "true" ]]; then
+            npm publish --provenance --access public --tag beta
+          else
+            npm publish --provenance --access public
+          fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
