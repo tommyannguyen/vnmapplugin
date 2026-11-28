@@ -42,7 +42,7 @@
     "test": "yarn lint && yarn unittest",
     "typecheck": "tsc --noEmit",
     "lint": "yarn eslint .",
-    "prepare": "[ -f lib/commonjs/index.js ] && echo \"Using pre-built lib/\" || yarn bob build",
+    "prepare": "[ -f lib/module/index.js ] && echo \"Using pre-built lib/\" || yarn bob build",
     "type:check": "yarn tsc --noEmit",
     "fetch:style:spec": ". ./scripts/download-style-spec.sh",
     "generate": "node ./scripts/autogenerate.mjs",
