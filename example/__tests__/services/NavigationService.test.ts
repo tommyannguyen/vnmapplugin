@@ -1,7 +1,4 @@
-import {
-  navigationService,
-  useNavigationState,
-} from '../../src/services/NavigationService';
+import { navigationService } from '../../src/services/NavigationService';
 
 describe('NavigationService', () => {
   beforeEach(() => {
