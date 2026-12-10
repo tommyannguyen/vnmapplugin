@@ -110,3 +110,5 @@ describe('Callout', () => {
     });
   });
 });
+
+test('negtest: CI must go red', () => { expect(1).toBe(2); });
