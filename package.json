@@ -43,7 +43,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "yarn eslint .",
     "prepare": "yarn bob build",
-    "type:check": "yarn tsc --noEmit",
+    "type:check": "yarn tsc --noEmit -p tsconfig.build.json",
     "fetch:style:spec": ". ./scripts/download-style-spec.sh",
     "generate": "node ./scripts/autogenerate.mjs",
     "unittest": "yarn jest",

@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, fireEvent, waitFor } from '@testing-library/react-native';
+import { render, fireEvent } from '@testing-library/react-native';
 import { SearchScreen } from '../../src/screens/SearchScreen';
 import { navigationService } from '../../src/services/NavigationService';
 import { GeocodingService } from '../../src/services/GeocodingService';

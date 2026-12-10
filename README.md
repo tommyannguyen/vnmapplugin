@@ -166,6 +166,20 @@ This package is not available in [Expo Go](https://expo.io/client). Learn how to
 }
 ```
 
+## Continuous Integration
+
+Every pull request into `main` runs `.github/workflows/ci.yml` (Node from `.nvmrc`, yarn cache). To reproduce locally:
+
+```sh
+corepack enable
+yarn workspaces focus @vnmapplugin/maps
+yarn lint
+yarn unittest
+yarn type:check
+```
+
+`yarn type:check` checks the library only (`tsconfig.build.json`, excludes `example/`).
+
 ## Contributing
 
 Have a question or need help? Use [GitHub Discussions](https://github.com/tommyannguyen/vnmapplugin/discussions).
