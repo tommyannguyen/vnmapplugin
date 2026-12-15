@@ -122,8 +122,9 @@ describe('offlineManagerMapLibre', () => {
       const [, nativeProgress, nativeError] =
         mockNative.createPack.mock.calls[0];
 
-      nativeProgress({}, { id: 'id-0', state: 'active', percentage: 42 });
-      nativeError({}, { id: 'id-0', message: 'boom' });
+      const native = mockNative.packs[0];
+      nativeProgress(native, { id: 'id-0', state: 'active', percentage: 42 });
+      nativeError(native, { id: 'id-0', message: 'boom' });
 
       expect(onProgress).toHaveBeenCalledWith(
         pack,
@@ -136,12 +137,43 @@ describe('offlineManagerMapLibre', () => {
       });
     });
 
+    it('delivers events that fire before createPack resolves', async () => {
+      const onProgress = jest.fn();
+      const onError = jest.fn();
+      mockNative.createPack.mockImplementation(
+        async (opts, progress, error) => {
+          const pack = makeNativePack('early-0', opts.metadata.name);
+          mockNative.packs.push(pack);
+          progress(pack, { id: 'early-0', state: 'active', percentage: 5 });
+          error(pack, { id: 'early-0', message: 'bad style url' });
+          return pack;
+        },
+      );
+
+      const pack = await offlineManagerMapLibre.createPack(
+        options,
+        onProgress,
+        onError,
+      );
+
+      expect(onProgress).toHaveBeenCalledWith(
+        pack,
+        expect.objectContaining({ name: 'q1', percentage: 5 }),
+      );
+      expect(onError).toHaveBeenCalledWith(pack, {
+        id: 'early-0',
+        name: 'q1',
+        message: 'bad style url',
+      });
+    });
+
     it('does not throw when listeners are omitted', async () => {
       await offlineManagerMapLibre.createPack(options);
       const [, nativeProgress, nativeError] =
         mockNative.createPack.mock.calls[0];
-      expect(() => nativeProgress({}, { id: 'id-0' })).not.toThrow();
-      expect(() => nativeError({}, { id: 'id-0' })).not.toThrow();
+      const native = mockNative.packs[0];
+      expect(() => nativeProgress(native, { id: 'id-0' })).not.toThrow();
+      expect(() => nativeError(native, { id: 'id-0' })).not.toThrow();
     });
 
     it('rejects when the region exceeds the default 6000 tile limit', async () => {
