@@ -38,6 +38,15 @@ npm install @vnmapplugin/maps
 yarn add @vnmapplugin/maps
 ```
 
+### Bản beta (dùng cho mobile-rn thay submodule)
+
+```sh
+npm install @vnmapplugin/maps@beta          # bản beta mới nhất
+npm install @vnmapplugin/maps@1.1.0-beta.1  # ghim đúng version để build lặp lại được
+```
+
+Danh sách bản: `npm view @vnmapplugin/maps versions`. Thay đổi: xem [CHANGELOG.md](CHANGELOG.md).
+
 ### Platform Setup
 
 - [iOS installation guide](ios/install.md)
