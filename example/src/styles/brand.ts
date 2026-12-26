@@ -31,11 +31,12 @@ export const radius = {
   badge: 8,
 };
 
-export const VNMAP_API_KEY = 'Op1TSPFL5a6ekOoW';
+export const VNMAP_API_KEY: string = process.env.VNMAP_API_KEY ?? '';
+export const VNMAP_STYLE_URL: string = process.env.VNMAP_STYLE_URL ?? '';
 export const VNMAP_BASE_URL = 'https://vnmap.tinhocanhminh.com.vn';
 export const OSRM_BASE_URL = 'https://router.project-osrm.org';
 
-export const VNMAP_STYLE = {
+const VNMAP_RASTER_STYLE = {
   version: 8 as const,
   sources: {
     vnmap: {
@@ -55,3 +56,6 @@ export const VNMAP_STYLE = {
     },
   ],
 };
+
+export const VNMAP_STYLE: string | typeof VNMAP_RASTER_STYLE =
+  VNMAP_STYLE_URL || VNMAP_RASTER_STYLE;
