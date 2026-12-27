@@ -21,7 +21,11 @@ const Q1_BOUNDS: [number, number, number, number] = [
 ];
 const PACK_NAME = 'q1-hcm';
 // MapLibre native downloads offline styles by URL (inline JSON is not accepted).
-const DEFAULT_STYLE_URL = 'https://demotiles.maplibre.org/style.json';
+// Dùng style VNMap (cùng biến môi trường VNMAP_STYLE_URL với MapScreen), không
+// mặc định style demo ngoài: MapLibre native 13.2 SIGABRT (std::regex_error,
+// thread DatabaseFileSource) khi tải offline style có glyphs trên
+// demotiles.maplibre.org (đã tái hiện trên emulator, xem card S7-E1-T1).
+const DEFAULT_STYLE_URL: string = process.env.VNMAP_STYLE_URL ?? '';
 
 export function OfflineScreen() {
   const navigation = useNavigation<any>();
@@ -95,9 +99,18 @@ export function OfflineScreen() {
         autoCorrect={false}
         placeholder="Style URL"
       />
-      <TouchableOpacity style={styles.button} onPress={download}>
+      <TouchableOpacity
+        style={[styles.button, !styleURL && styles.buttonDisabled]}
+        onPress={download}
+        disabled={!styleURL}
+      >
         <Text style={styles.buttonText}>Tải vùng offline</Text>
       </TouchableOpacity>
+      {!styleURL && (
+        <Text style={styles.text}>
+          Nhập URL style MapLibre của VNMap (hoặc đặt VNMAP_STYLE_URL).
+        </Text>
+      )}
       {!!progress && <Text style={styles.text}>{progress}</Text>}
       {!!error && <Text style={styles.error}>{error}</Text>}
       <FlatList
@@ -144,6 +157,7 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     alignItems: 'center',
   },
+  buttonDisabled: { opacity: 0.4 },
   buttonText: { color: colors.surface, fontWeight: '600' },
   text: { color: colors.textPrimary },
   error: { color: colors.error },
