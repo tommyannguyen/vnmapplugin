@@ -267,8 +267,11 @@ describe('offlineManagerMapLibre', () => {
     });
 
     it('resets the database', async () => {
+      // Như MapLibre thật: resetDatabase() không xoá danh sách pack trong bộ nhớ.
+      await offlineManagerMapLibre.createPack(options);
       await offlineManagerMapLibre.resetDatabase();
       expect(mockNative.resetDatabase).toHaveBeenCalledTimes(1);
+      expect(await offlineManagerMapLibre.getPacks()).toEqual([]);
     });
 
     it('exposes pack status with name, pause and resume', async () => {
