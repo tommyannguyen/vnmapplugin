@@ -42,7 +42,7 @@ const VNMAP_RASTER_STYLE = {
     vnmap: {
       type: 'raster' as const,
       tiles: [
-        `${VNMAP_BASE_URL}/api/map/styles/1/tile/{z}/{x}/{y}.png?key=${VNMAP_API_KEY}`,
+        `${VNMAP_BASE_URL}/api/map/styles/1/tile/{z}/{x}/{y}.png?apiKey=${VNMAP_API_KEY}`,
       ],
       tileSize: 256,
       attribution: '© OpenStreetMap contributors',
