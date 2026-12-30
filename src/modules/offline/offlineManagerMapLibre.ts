@@ -164,11 +164,14 @@ export function estimateTileCount(
   return total;
 }
 
-function loadMapLibre(): MapLibreOfflineManager {
+async function loadMapLibre(): Promise<MapLibreOfflineManager> {
   let mod: { OfflineManager?: MapLibreOfflineManager } | undefined;
   try {
-    // Optional peer dependency: only required when this backend is used.
-    mod = require('@maplibre/maplibre-react-native');
+    // Optional peer dependency: only loaded when this backend is used.
+    // import(), not require(): with package exports, require() resolves to the
+    // CommonJS copy while apps import the ESM one, and loading both copies
+    // registers the MapLibre native views twice.
+    mod = await import('@maplibre/maplibre-react-native');
   } catch {
     mod = undefined;
   }
@@ -238,12 +241,11 @@ class OfflineManagerMapLibre {
       throw new OfflineTileLimitError(estimated, limit);
     }
 
-    const manager = loadMapLibre();
+    const manager = await loadMapLibre();
     if (await this.getPack(options.name)) {
       throw new Error(`Offline pack with name ${options.name} already exists.`);
     }
 
-    const holder: { pack?: MapLibreOfflinePack } = {};
     const native = await manager.createPack(
       {
         mapStyle: options.styleURL,
@@ -252,19 +254,22 @@ class OfflineManagerMapLibre {
         maxZoom,
         metadata: { ...options.metadata, name: options.name },
       },
-      (_nativePack, status) =>
-        holder.pack &&
-        progressListener?.(holder.pack, { ...status, name: options.name }),
-      (_nativePack, error) =>
-        holder.pack &&
-        errorListener?.(holder.pack, { ...error, name: options.name }),
+      (nativePack, status) =>
+        progressListener?.(this._wrap(nativePack), {
+          ...status,
+          name: options.name,
+        }),
+      (nativePack, error) =>
+        errorListener?.(this._wrap(nativePack), {
+          ...error,
+          name: options.name,
+        }),
     );
-    holder.pack = this._wrap(native);
-    return holder.pack;
+    return this._wrap(native);
   }
 
   async getPacks(): Promise<MapLibreOfflinePack[]> {
-    const natives = await loadMapLibre().getPacks();
+    const natives = await (await loadMapLibre()).getPacks();
     return natives.map((native) => this._wrap(native));
   }
 
@@ -279,19 +284,25 @@ class OfflineManagerMapLibre {
     }
     const pack = await this.getPack(name);
     if (pack) {
-      await loadMapLibre().deletePack(pack.id);
+      await (await loadMapLibre()).deletePack(pack.id);
       this._wrapped.delete(pack.id);
     }
   }
 
   async resetDatabase(): Promise<void> {
-    await loadMapLibre().resetDatabase();
+    const manager = await loadMapLibre();
+    // MapLibre keeps an in-memory pack list that resetDatabase() does not clear,
+    // so getPacks() would keep returning packs that no longer exist.
+    for (const pack of await manager.getPacks()) {
+      await manager.deletePack(pack.id);
+    }
+    await manager.resetDatabase();
     this._wrapped.clear();
   }
 
   /** Native, device-wide limit. Use setMaxTilesPerPack for the per-pack limit. */
-  setTileCountLimit(limit: number): void {
-    loadMapLibre().setTileCountLimit(limit);
+  async setTileCountLimit(limit: number): Promise<void> {
+    (await loadMapLibre()).setTileCountLimit(limit);
   }
 
   /** Mapbox-only (v10 cache location). */

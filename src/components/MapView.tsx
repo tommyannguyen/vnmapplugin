@@ -14,7 +14,7 @@ import debounce from 'debounce';
 import NativeMapView, {
   type NativeMapViewActual,
 } from '../specs/RNMBXMapViewNativeComponent';
-import NativeMapViewModule from '../specs/NativeMapViewModule';
+import NativeMapViewModule from '../specs/NativeRNMBXMapViewModule';
 import {
   isFunction,
   isAndroid,
