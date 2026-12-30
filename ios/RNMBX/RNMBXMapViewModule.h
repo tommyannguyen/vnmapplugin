@@ -10,7 +10,7 @@
 
 @interface RNMBXMapViewModule : NSObject
 #ifdef RCT_NEW_ARCH_ENABLED
-<NativeMapViewModuleSpec, RNMBXViewResolverDelegate>
+<NativeRNMBXMapViewModuleSpec, RNMBXViewResolverDelegate>
 #else
 <RCTBridgeModule, RNMBXViewResolverDelegate>
 #endif
