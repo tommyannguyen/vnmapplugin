@@ -171,6 +171,7 @@ async function loadMapLibre(): Promise<MapLibreOfflineManager> {
     // import(), not require(): with package exports, require() resolves to the
     // CommonJS copy while apps import the ESM one, and loading both copies
     // registers the MapLibre native views twice.
+    // @ts-ignore: not installed when type-checking this repo.
     mod = await import('@maplibre/maplibre-react-native');
   } catch {
     mod = undefined;
