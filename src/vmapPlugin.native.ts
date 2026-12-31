@@ -56,6 +56,17 @@ export {
 export { default as offlineManagerLegacy } from './modules/offline/offlineManagerLegacy';
 export { default as TileStore } from './modules/offline/TileStore';
 export {
+  default as offlineManagerMapLibre,
+  DEFAULT_MAX_TILES_PER_PACK,
+  OfflineTileLimitError,
+  OfflineUnsupportedError,
+  estimateTileCount,
+  type MapLibreOfflineCreatePackOptions,
+  type MapLibreOfflinePack,
+  type MapLibreOfflinePackStatus,
+  type MapLibreOfflinePackError,
+} from './modules/offline/offlineManagerMapLibre';
+export {
   default as snapshotManager,
   type SnapshotOptions,
 } from './modules/snapshot/snapshotManager';
