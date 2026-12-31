@@ -82,3 +82,6 @@ artifacts
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# VNMap example env (secrets)
+.env

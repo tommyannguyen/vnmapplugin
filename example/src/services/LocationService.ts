@@ -1,26 +1,36 @@
+import { LocationManager } from '@maplibre/maplibre-react-native';
+
 import { navigationService } from './NavigationService';
 
-let watchId: number | null = null;
+const POLL_MS = 3000;
 
+let timer: ReturnType<typeof setInterval> | null = null;
+
+async function poll(): Promise<void> {
+  const position = await LocationManager.getCurrentPosition();
+  // stop() có thể được gọi trong lúc chờ native trả lời.
+  if (!position || timer === null) return;
+  navigationService.updateLocation({
+    latitude: position.coords.latitude,
+    longitude: position.coords.longitude,
+  });
+}
+
+// React Native không còn navigator.geolocation, nên lấy vị trí qua MapLibre.
 export const LocationService = {
   start(): void {
-    if (watchId !== null) return;
-    watchId = navigator.geolocation.watchPosition(
-      position => {
-        navigationService.updateLocation({
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude,
-        });
-      },
-      _error => {},
-      { enableHighAccuracy: true, distanceFilter: 10 } as PositionOptions,
-    );
+    if (timer !== null) return;
+    timer = setInterval(poll, POLL_MS);
+    LocationManager.requestPermissions().then((granted) => {
+      if (granted) poll();
+      else LocationService.stop();
+    });
   },
 
   stop(): void {
-    if (watchId !== null) {
-      navigator.geolocation.clearWatch(watchId);
-      watchId = null;
+    if (timer !== null) {
+      clearInterval(timer);
+      timer = null;
     }
   },
 };
