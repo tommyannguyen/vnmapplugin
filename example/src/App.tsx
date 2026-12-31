@@ -7,6 +7,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { MapScreen } from './screens/MapScreen';
 import { SearchScreen } from './screens/SearchScreen';
 import { OfflineScreen } from './screens/OfflineScreen';
+import { MissingConfigScreen } from './screens/MissingConfigScreen';
+import { VNMAP_API_KEY } from './styles/brand';
 
 const Stack = createNativeStackNavigator();
 
@@ -24,6 +26,8 @@ export default function App() {
     setPermissionGranted(true);
     setCheckingPermission(false);
   }, []);
+
+  if (!VNMAP_API_KEY) return <MissingConfigScreen />;
 
   if (checkingPermission) return null;
 
