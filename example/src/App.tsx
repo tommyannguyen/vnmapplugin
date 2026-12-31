@@ -6,6 +6,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { MapScreen } from './screens/MapScreen';
 import { SearchScreen } from './screens/SearchScreen';
+import { OfflineScreen } from './screens/OfflineScreen';
 import { MissingConfigScreen } from './screens/MissingConfigScreen';
 import { VNMAP_API_KEY } from './styles/brand';
 
@@ -47,6 +48,7 @@ export default function App() {
           screenOptions={{ headerShown: false, gestureEnabled: false }}
         >
           <Stack.Screen name="Map" component={MapScreen} />
+          <Stack.Screen name="Offline" component={OfflineScreen} />
           <Stack.Screen
             name="Search"
             component={SearchScreen}

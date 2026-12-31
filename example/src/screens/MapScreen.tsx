@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useCallback } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import {
   Map,
   Camera,
@@ -102,6 +102,13 @@ export function MapScreen() {
         <SearchBar onPress={() => navigation.navigate('Search')} />
       )}
 
+      <TouchableOpacity
+        style={styles.offlineButton}
+        onPress={() => navigation.navigate('Offline')}
+      >
+        <Text style={styles.offlineButtonText}>Offline</Text>
+      </TouchableOpacity>
+
       {state.selectedPlace && !state.activeRoute && (
         <PlaceCard
           place={state.selectedPlace}
@@ -121,6 +128,17 @@ export function MapScreen() {
 }
 
 const styles = StyleSheet.create({
+  offlineButton: {
+    position: 'absolute',
+    top: 120,
+    right: 16,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 18,
+    backgroundColor: '#fff',
+    elevation: 4,
+  },
+  offlineButtonText: { color: '#00b8d4', fontWeight: '600' },
   destPin: {
     width: 14,
     height: 14,
